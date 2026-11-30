@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Du Lịch An Giang &amp; Tuyến Hòn Phụ Tử — Sản Phẩm Nhóm 7</title>
+  <meta name="description" content="Cẩm nang khám phá 12 điểm đến du lịch An Giang đặc sắc, tuyến kết nối Hòn Phụ Tử, ẩm thực miền Tây và lịch trình gợi ý." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F8FAFC;
+      --bg-subtle: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+      --border: #E2E8F0;
+      --star: #F59E0B;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.splash-active,
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= SPLASH SCREEN ================= */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+    }
+
+    #splash-screen.is-hiding {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+
+    .splash-inner {
+      text-align: center;
+      max-width: 680px;
+      padding: 48px 36px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top center, #F8FAFC 0%, #FFFFFF 70%);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+      animation: splashFadeUp 0.7s var(--transition) both;
+    }
+
+    @keyframes splashFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .splash-title {
+      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .splash-subtitle {
+      font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -4px rgba(29, 78, 216, 0.42);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+      position: relative;
+      padding: 4px 0;
+      white-space: nowrap;
+    }
+
+    .nav-container .btn-primary {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width var(--transition);
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.03rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 500px;
+    }
+
+    .stat-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      background: var(--bg-subtle);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-caption-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hero-caption-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= SEARCH & FILTER ================= */
+    .controls-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 12px 42px 12px 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    #search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .clear-search-btn.visible {
+      display: flex;
+    }
+
+    .results-count {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .results-count span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    /* ================= DESTINATION CARDS ================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .dest-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .dest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-border);
+    }
+
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dest-card:hover .card-thumb img {
+      transform: scale(1.05);
+    }
+
+    .card-region-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .card-rating-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .card-rating-badge .star-icon {
+      color: var(--star);
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.38;
+      margin-bottom: 8px;
+    }
+
+    .card-address {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .card-address svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .card-excerpt {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .empty-state h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    /* ================= FOOD / SPECIALTIES ================= */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .food-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .food-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-subtle);
+    }
+
+    .food-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .food-card:hover .food-thumb img {
+      transform: scale(1.05);
+    }
+
+    .food-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(37, 99, 235, 0.92);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .food-body {
+      padding: 18px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .food-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      flex: 1;
+      margin-bottom: 12px;
+    }
+
+    .food-spot {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 7px 11px;
+      border-radius: 8px;
+    }
+
+    /* ================= ITINERARY TABS ================= */
+    .itinerary-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .tab-btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.35);
+    }
+
+    .itinerary-panel {
+      display: none;
+      animation: tabFadeIn 0.35s ease;
+    }
+
+    .itinerary-panel.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .timeline {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      align-items: start;
+    }
+
+    .timeline-time {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .timeline-content h4 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .timeline-content p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .itinerary-day-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin: 8px 0 4px;
+      align-self: flex-start;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-overlay.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .modal-hero {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 28px;
+    }
+
+    .modal-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .modal-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .modal-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 12px;
+    }
+
+    .modal-address-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-address-text {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .modal-address-text svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--accent);
+    }
+
+    .modal-desc {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+
+    .modal-highlights {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 26px;
+    }
+
+    .modal-highlights h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      margin-bottom: 8px;
+    }
+
+    .modal-highlights ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* ================= REVIEWS IN MODAL ================= */
+    .reviews-section {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .reviews-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .reviews-header h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .review-avg-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .review-form {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-form input[type="text"],
+    .review-form textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .review-form input[type="text"]:focus,
+    .review-form textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .review-form textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .star-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #CBD5E1;
+      transition: transform 0.15s ease, color 0.15s ease;
+      padding: 2px;
+    }
+
+    .star-btn.active,
+    .star-btn.hovered {
+      color: var(--star);
+      transform: scale(1.1);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-item {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .review-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .review-stars {
+      color: var(--star);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .review-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .review-date {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .form-feedback {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: none;
+    }
+
+    .form-feedback.error {
+      color: #DC2626;
+    }
+
+    /* ================= SCROLL REVEAL ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 44px 0 36px;
+    }
+
+    .footer-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .footer-group {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .members-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .members-box h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .members-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .members-list li {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid,
+      .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .cards-grid,
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .modal-content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="splash-active">
+
+  <!-- ================= SPLASH SCREEN ================= -->
+  <div id="splash-screen" role="dialog" aria-modal="true" aria-labelledby="splash-heading">
+    <div class="splash-inner">
+      <h1 id="splash-heading" class="splash-title">SẢN PHẨM CỦA NHÓM 7</h1>
+      <p class="splash-subtitle">Sản phẩm có sử dụng AI</p>
+      <button id="enter-site-btn" class="btn-primary" type="button">
+        <span>Khám phá ngay</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#top" class="brand">
+        <span class="brand-mark">AG</span>
+        <span>Du Lịch An Giang</span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links">
+          <li><a href="#dia-diem">Điểm đến</a></li>
+          <li><a href="#dac-san">Đặc sản</a></li>
+          <li><a href="#lich-trinh">Lịch trình</a></li>
+          <li><a href="#nhom-thuc-hien">Nhóm 7</a></li>
+        </ul>
+      </nav>
+      <a href="#dia-diem" class="btn-primary btn-sm">Xem 12 điểm đến</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-pill">
+            <span>Khám phá vùng Bảy Núi &amp; tuyến liên kết Hòn Phụ Tử</span>
+          </div>
+          <h2 class="hero-title">
+            Vẻ đẹp <span>An Giang</span> – Miền sơn thủy hữu tình phương Nam
+          </h2>
+          <p class="hero-desc">
+            Từ đỉnh Thiên Cấm Sơn mây phủ, rừng tràm Trà Sư xanh ngút ngàn, những cánh đồng thốt nốt Tri Tôn bình yên đến cung đường biển Hòn Phụ Tử – Chùa Hang. Trọn bộ điểm đến, chỉ đường Google Maps và ẩm thực đặc sắc dành cho chuyến đi của bạn.
+          </p>
+          <div class="hero-actions">
+            <a href="#dia-diem" class="btn-primary">Khám phá các khu du lịch</a>
+            <a href="#lich-trinh" class="btn-outline">Xem gợi ý lịch trình</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-num">12+</div>
+              <div class="stat-label">Khu du lịch nổi bật</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">6</div>
+              <div class="stat-label">Đặc sản trứ danh</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Tích hợp Google Maps</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Th%E1%BA%A5t_S%C6%A1n.jpg/960px-Th%E1%BA%A5t_S%C6%A1n.jpg"
+            alt="Toàn cảnh vùng Thất Sơn Bảy Núi, An Giang"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-caption">
+            <div>
+              <div class="hero-caption-title">Vùng Thất Sơn – Bảy Núi, An Giang</div>
+              <div class="hero-caption-sub">Thiên nhiên kỳ vĩ giữa đồng bằng sông Cửu Long</div>
+            </div>
+            <span class="modal-badge">An Giang</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DESTINATIONS ================= -->
+    <section id="dia-diem">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Điểm đến tiêu biểu</span>
+          <h2 class="section-title">12 Khu Du Lịch An Giang &amp; Tuyến Hòn Phụ Tử</h2>
+          <p class="section-desc">
+            Tìm kiếm theo tên, lọc nhanh theo từng vùng du lịch, bấm mở Google Maps trực tiếp hoặc xem chi tiết để đánh giá sao và chia sẻ cảm nhận.
+          </p>
+        </div>
+
+        <div class="controls-panel reveal">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input id="search-input" type="text" placeholder="Tìm địa điểm (vd: Núi Cấm, Trà Sư, Tà Pạ, Hòn Phụ Tử...)" aria-label="Tìm kiếm địa điểm du lịch" />
+              <button id="clear-search" class="clear-search-btn" type="button" aria-label="Xóa từ khóa tìm kiếm">&times;</button>
+            </div>
+            <div class="results-count">
+              Đang hiển thị <span id="visible-count">12</span> / 12 địa điểm
+            </div>
+          </div>
+
+          <div class="filter-pills" id="region-filters" role="group" aria-label="Lọc theo khu vực">
+            <button class="filter-pill active" data-region="Tất cả" type="button">Tất cả</button>
+            <button class="filter-pill" data-region="Vùng Thất Sơn - Tịnh Biên" type="button">Vùng Thất Sơn - Tịnh Biên</button>
+            <button class="filter-pill" data-region="Tri Tôn" type="button">Tri Tôn</button>
+            <button class="filter-pill" data-region="Châu Đốc - An Phú" type="button">Châu Đốc - An Phú</button>
+            <button class="filter-pill" data-region="Long Xuyên" type="button">Long Xuyên</button>
+            <button class="filter-pill" data-region="Tuyến Hòn Phụ Tử" type="button">Tuyến Hòn Phụ Tử</button>
+          </div>
+        </div>
+
+        <div id="destinations-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= SPECIALTIES ================= -->
+    <section id="dac-san" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Tinh hoa ẩm thực</span>
+          <h2 class="section-title">Đặc sản An Giang không thể bỏ qua</h2>
+          <p class="section-desc">
+            Sự giao thoa độc đáo giữa văn hóa ẩm thực Việt – Khmer – Chăm tạo nên những món ngon đậm đà bản sắc vùng Bảy Núi và sông Hậu.
+          </p>
+        </div>
+
+        <div id="food-grid" class="food-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= ITINERARY ================= -->
+    <section id="lich-trinh">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Kế hoạch tham quan</span>
+          <h2 class="section-title">Gợi ý lịch trình khám phá</h2>
+          <p class="section-desc">
+            Chọn lộ trình phù hợp với quỹ thời gian của bạn để trải nghiệm trọn vẹn từ vùng núi thiêng Thất Sơn đến vùng biển Kiên Lương.
+          </p>
+        </div>
+
+        <div class="itinerary-tabs reveal" role="tablist" aria-label="Chọn lịch trình">
+          <button class="tab-btn active" data-tab="plan-1d" role="tab" aria-selected="true" type="button">
+            Lịch trình 1 ngày (Châu Đốc – Trà Sư – Núi Cấm)
+          </button>
+          <button class="tab-btn" data-tab="plan-2d" role="tab" aria-selected="false" type="button">
+            Lịch trình 2 ngày 1 đêm (Long Xuyên – Châu Đốc – Thất Sơn – Tri Tôn – Hòn Phụ Tử)
+          </button>
+        </div>
+
+        <div id="plan-1d" class="itinerary-panel active" role="tabpanel">
+          <div class="timeline">
+            <div class="timeline-item reveal">
+              <div class="timeline-time">06:30 – 08:30</div>
+              <div class="timeline-content">
+                <h4>Viếng Miếu Bà Chúa Xứ &amp; Khu du lịch Núi Sam (Châu Đốc)</h4>
+                <p>Khởi hành buổi sáng sớm không khí mát mẻ, dâng hương tại Miếu Bà Chúa Xứ, tham quan Tây An Cổ Tự và Lăng Thoại Ngọc Hầu dưới chân Núi Sam.</p>
+              </div>
+            </div>
+            <div class="timeline-item reveal">
+              <div class="timeline-time">09:00 – 11:30</div>
+              <div class="timeline-content">
+                <h4>Khám phá Rừng tràm Trà Sư (Tịnh Biên)</h4>
+                <p>Di chuyển sang Tịnh Biên, ngồi tắc ráng và xuồng ba lá len lỏi dưới tán tràm xanh mát phủ bèo cám, tản bộ cầu tre vạn bước và ngắm chim trời từ đài quan sát.</p>
+              </div>
+            </div>
+            <div class="timeline-item reveal">
+              <div class="timeline-time">11:45 – 13:15</div>
+              <div class="timeline-content">
+                <h4>Thưởng thức bữa trưa đặc sản &amp; ghé Chùa Bánh Xèo</h4>
+                <p>Dùng cơm trưa với lẩu mắm hoặc cá lóc nướng trui, sau đó ghé Thiền viện Đông Lai (Chùa Bánh Xèo) chiêm bái tượng Phật nằm và thưởng thức bánh xèo chay miễn phí đậm tình miền Tây.</p>
+              </div>
+            </div>
+            <div class="timeline-item reveal">
+              <div class="timeline-time">13:45 – 17:00</div>
+              <div class="timeline-content">
+                <h4>Chinh phục Núi Cấm (Thiên Cấm Sơn)</h4>
+                <p>Đi cáp treo lên đỉnh Thiên Cấm Sơn ở độ cao hơn 700m, tận hưởng khí hậu se lạnh như Đà Lạt thu nhỏ, tham quan hồ Thủy Liêm, chùa Vạn Linh, chùa Phật Lớn và tượng Phật Di Lặc.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="plan-2d" class="itinerary-panel" role="tabpanel">
+          <div class="timeline">
+            <div class="itinerary-day-badge">Ngày 1: Long Xuyên – Châu Đốc – Thất Sơn</div>
+            <div class="timeline-item">
+              <div class="timeline-time">06:00 – 08:30</div>
+              <div class="timeline-content">
+                <h4>Chợ nổi Long Xuyên &amp; Cù lao Ông Hổ</h4>
+                <p>Thưởng thức tô bún cá Long Xuyên ngay trên sông Hậu giữa cảnh mua bán nông sản tấp nập buổi sớm, sau đó đi phà sang Cù lao Ông Hổ tham quan Khu lưu niệm Chủ tịch Tôn Đức Thắng.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">10:00 – 13:30</div>
+              <div class="timeline-content">
+                <h4>Làng nổi Châu Đốc – Làng Chăm Châu Giang &amp; Miếu Bà Núi Sam</h4>
+                <p>Tham quan bè cá trên ngã ba sông Châu Đốc, sang làng Chăm tìm hiểu văn hóa dệt thổ cẩm và thưởng thức tung lò mò, rồi viếng Miếu Bà Chúa Xứ Núi Sam.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">14:30 – 18:00</div>
+              <div class="timeline-content">
+                <h4>Rừng tràm Trà Sư &amp; Nghỉ đêm tại Núi Cấm / Châu Đốc</h4>
+                <p>Khám phá hệ sinh thái rừng tràm ngập nước mùa đẹp nhất trong ngày, buổi tối thưởng thức lẩu mắm Châu Đốc hoặc bò leo núi Tân Châu.</p>
+              </div>
+            </div>
+
+            <div class="itinerary-day-badge">Ngày 2: Tri Tôn – Tuyến liên kết Hòn Phụ Tử</div>
+            <div class="timeline-item">
+              <div class="timeline-time">07:00 – 10:30</div>
+              <div class="timeline-content">
+                <h4>Núi Cấm – Hồ Tà Pạ – Đồi Tức Dụp (Tri Tôn)</h4>
+                <p>Ngắm bình minh vùng Bảy Núi, check-in hồ Tà Pạ xanh ngọc bích và chùa Tà Pạ trên đồi cao, tiếp tục tham quan khu di tích lịch sử Đồi Tức Dụp.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">11:00 – 13:30</div>
+              <div class="timeline-content">
+                <h4>Cánh đồng Thốt Nốt &amp; Hồ Ô Thum</h4>
+                <p>Chụp ảnh bên hàng thốt nốt thẳng tắp giữa đồng lúa Tri Tôn, thưởng thức nước thốt nốt tươi, bánh bò thốt nốt và đặc sản gà đốt lá chúc ven hồ Ô Thum.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">14:30 – 17:30</div>
+              <div class="timeline-content">
+                <h4>Tuyến kết nối Khu du lịch Hòn Phụ Tử &amp; Chùa Hang (Kiên Lương)</h4>
+                <p>Theo tuyến đường liên kết Tứ giác Long Xuyên xuôi về biển Kiên Lương, chiêm bái Chùa Hang linh thiêng trong hang núi đá vôi và ngắm hoàng hôn bên thắng cảnh Hòn Phụ Tử.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="nhom-thuc-hien">
+    <div class="container">
+      <div class="footer-card reveal">
+        <div>
+          <span class="footer-group">Nhóm 7 - Lớp 10A3</span>
+          <h3 class="footer-title">Website Giới Thiệu Du Lịch An Giang &amp; Tuyến Hòn Phụ Tử</h3>
+          <p class="footer-note">
+            Sản phẩm học tập tổng hợp thông tin địa danh, tích hợp định vị Google Maps, tìm kiếm – lọc khu vực và đánh giá trải nghiệm người dùng.
+          </p>
+        </div>
+        <div class="members-box">
+          <h4>Thành viên thực hiện</h4>
+          <ul class="members-list">
+            <li>Phạm Tấn Phúc</li>
+            <li>Danh Thị Nhi</li>
+            <li>Trần Trung Tín</li>
+            <li>Trần Đăng Khoa</li>
+            <li>Trần Minh Khang</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Thực hiện bởi Nhóm 7 - Lớp 10A3 • Chào mừng khám phá An Giang &amp; Hòn Phụ Tử
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= DETAIL & REVIEW MODAL ================= -->
+  <div id="detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button id="modal-close-btn" class="modal-close" type="button" aria-label="Đóng cửa sổ chi tiết">&times;</button>
+      <div class="modal-hero">
+        <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <div class="modal-content">
+        <div class="modal-top-meta">
+          <span id="modal-region" class="modal-badge"></span>
+          <span id="modal-rating-pill" class="modal-rating-pill"></span>
+        </div>
+        <h2 id="modal-title" class="modal-title"></h2>
+
+        <div class="modal-address-box">
+          <div class="modal-address-text">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="modal-address"></span>
+          </div>
+          <a id="modal-maps-link" class="btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+              <line x1="9" y1="3" x2="9" y2="18"></line>
+              <line x1="15" y1="6" x2="15" y2="21"></line>
+            </svg>
+            <span>Mở Google Maps</span>
+          </a>
+        </div>
+
+        <p id="modal-desc" class="modal-desc"></p>
+
+        <div class="modal-highlights">
+          <h4>Trải nghiệm nổi bật</h4>
+          <ul id="modal-highlights-list"></ul>
+        </div>
+
+        <div class="reviews-section">
+          <div class="reviews-header">
+            <h3>Đánh giá &amp; Nhận xét từ du khách</h3>
+            <div class="review-avg-box" id="modal-review-summary"></div>
+          </div>
+
+          <form id="review-form" class="review-form">
+            <div class="review-form-row">
+              <strong style="font-size: 0.92rem;">Gửi đánh giá của bạn</strong>
+              <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Chọn số sao">
+                <button type="button" class="star-btn active" data-value="1" aria-label="1 sao">&#9733;</button>
+                <button type="button" class="star-btn active" data-value="2" aria-label="2 sao">&#9733;</button>
+                <button type="button" class="star-btn active" data-value="3" aria-label="3 sao">&#9733;</button>
+                <button type="button" class="star-btn active" data-value="4" aria-label="4 sao">&#9733;</button>
+                <button type="button" class="star-btn active" data-value="5" aria-label="5 sao">&#9733;</button>
+              </div>
+            </div>
+            <input id="reviewer-name" type="text" maxlength="60" placeholder="Họ và tên của bạn (vd: Minh Anh)" required />
+            <textarea id="reviewer-comment" maxlength="400" placeholder="Chia sẻ cảm nhận hoặc kinh nghiệm tham quan của bạn tại đây..." required></textarea>
+            <div class="review-form-row">
+              <span id="review-feedback" class="form-feedback"></span>
+              <button type="submit" class="btn-primary btn-sm" style="margin-left: auto;">Gửi đánh giá</button>
+            </div>
+          </form>
+
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ag_nhom7_reviews_v1";
+
+    const destinations = [
+      {
+        id: "nui-cam",
+        name: "Khu du lịch Núi Cấm (Thiên Cấm Sơn) & Cụm Thất Sơn",
+        region: "Vùng Thất Sơn - Tịnh Biên",
+        address: "Xã An Hảo, thị xã Tịnh Biên, tỉnh An Giang",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Ch%C3%ADnh_%C4%91i%E1%BB%87n_ch%C3%B9a_V%E1%BA%A1n_Linh_tr%C3%AAn_n%C3%BAi_C%E1%BA%A5m_%28An_Giang%2C_Vi%E1%BB%87t_Nam%29.jpg/960px-Ch%C3%ADnh_%C4%91i%E1%BB%87n_ch%C3%B9a_V%E1%BA%A1n_Linh_tr%C3%AAn_n%C3%BAi_C%E1%BA%A5m_%28An_Giang%2C_Vi%E1%BB%87t_Nam%29.jpg",
+        description: "Là ngọn núi cao nhất trong dãy Thất Sơn hùng vĩ và cao nhất vùng đồng bằng sông Cửu Long (khoảng 705m). Núi Cấm sở hữu khí hậu quanh năm mát mẻ, mây mù giăng lối buổi sớm, nổi tiếng với tuyến cáp treo hiện đại, hồ Thủy Liêm thơ mộng, chùa Vạn Linh, chùa Phật Lớn và tượng Phật Di Lặc khổng lồ trên đỉnh núi.",
+        highlights: [
+          "Đi cáp treo ngắm toàn cảnh đồng bằng và cụm Thất Sơn từ trên cao",
+          "Chiêm bái chùa Vạn Linh với bảo tháp 9 tầng uy nghi bên hồ Thủy Liêm",
+          "Thưởng thức bánh xèo rau rừng đặc sản trên đỉnh Thiên Cấm Sơn"
+        ],
+        initialReviews: [
+          { author: "Nguyễn Hoàng Nam", rating: 5, comment: "Không khí trên đỉnh núi rất mát, buổi sáng có sương mù đẹp như Đà Lạt thu nhỏ. Cáp treo chạy êm và nhìn xuống đồng lúa rất ấn tượng.", date: "14/10/2026" },
+          { author: "Trần Ngọc Thảo", rating: 5, comment: "Chùa Vạn Linh và hồ Thủy Liêm sạch đẹp, yên bình. Nên đi vào buổi sáng để tránh nắng trưa.", date: "02/11/2026" }
+        ]
+      },
+      {
+        id: "tra-su",
+        name: "Rừng tràm Trà Sư",
+        region: "Vùng Thất Sơn - Tịnh Biên",
+        address: "Ấp Văn Trà, xã Văn Giáo, thị xã Tịnh Biên, tỉnh An Giang",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/R%E1%BB%ABng_tr%C3%A0m_Tr%C3%A0_S%C6%B0.jpg/960px-R%E1%BB%ABng_tr%C3%A0m_Tr%C3%A0_S%C6%B0.jpg",
+        description: "Khu rừng ngập nước tiêu biểu của vùng Tây sông Hậu với diện tích khoảng 845 ha. Vào mùa nước nổi, mặt nước phủ kín thảm bèo cám xanh mướt tạo nên khung cảnh kỳ ảo dưới tán tràm cổ thụ, là nơi cư trú của hàng chục loài chim nước và động thực vật quý hiếm.",
+        highlights: [
+          "Ngồi tắc ráng và xuồng ba lá chèo tay xuyên qua thảm bèo xanh mướt",
+          "Tản bộ trên cây cầu tre dài xuyên rừng tràm chụp ảnh check-in",
+          "Ngắm toàn cảnh rừng ngập nước từ đài quan sát cao"
+        ],
+        initialReviews: [
+          { author: "Lê Minh Quân", rating: 5, comment: "Cảnh sắc xanh mát mắt cực kỳ thư giãn. Cô chèo xuồng rất thân thiện và kể nhiều chuyện thú vị về hệ sinh thái rừng tràm.", date: "20/10/2026" },
+          { author: "Phạm Thu Hà", rating: 4, comment: "Đi mùa nước nổi từ tháng 9 đến tháng 11 là đẹp nhất, bèo phủ kín mặt nước nhìn rất thích.", date: "05/11/2026" }
+        ]
+      },
+      {
+        id: "mieu-ba-nui-sam",
+        name: "Miếu Bà Chúa Xứ & Khu du lịch Núi Sam",
+        region: "Châu Đốc - An Phú",
+        address: "Phường Núi Sam, thành phố Châu Đốc, tỉnh An Giang",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Mi%E1%BA%BFu_B%C3%A0_Ch%C3%BAa_X%E1%BB%A9_N%C3%BAi_Sam.jpg/960px-Mi%E1%BA%BFu_B%C3%A0_Ch%C3%BAa_X%E1%BB%A9_N%C3%BAi_Sam.jpg",
+        description: "Trung tâm du lịch văn hóa – tâm linh nổi tiếng bậc nhất Nam Bộ. Nơi đây có Miếu Bà Chúa Xứ kiến trúc chữ Quốc uy nghi, gắn liền với Lễ hội Vía Bà Chúa Xứ Núi Sam (Di sản văn hóa phi vật thể đại diện của nhân loại), cùng quần thể Tây An Cổ Tự, Lăng Thoại Ngọc Hầu và Chùa Hang Phước Điền.",
+        highlights: [
+          "Dâng hương tại Miếu Bà Chúa Xứ dưới chân Núi Sam linh thiêng",
+          "Tham quan kiến trúc Ấn – Việt độc đáo tại Chùa Tây An và Lăng Thoại Ngọc Hầu",
+          "Lên đỉnh Núi Sam ngắm hoàng hôn bao quát vùng biên giới Châu Đốc"
+        ],
+        initialReviews: [
+          { author: "Võ Văn Kiệt", rating: 5, comment: "Kiến trúc ngôi miếu rất trang nghiêm và tinh xảo. Khuôn viên quanh Núi Sam được quy hoạch gọn gàng, dễ đi lại.", date: "18/10/2026" },
+          { author: "Đặng Mỹ Linh", rating: 5, comment: "Chiều lên đỉnh Núi Sam ngắm toàn cảnh thành phố Châu Đốc và kênh Vĩnh Tế rất đẹp.", date: "09/11/2026" }
+        ]
+      },
+      {
+        id: "ho-ta-pa",
+        name: "Hồ Tà Pạ & Chùa Tà Pạ",
+        region: "Tri Tôn",
+        address: "Xã Núi Tô, huyện Tri Tôn, tỉnh An Giang",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/H%E1%BB%93_T%C3%A0_P%E1%BA%A1_%2836861951364%29.jpg/960px-H%E1%BB%93_T%C3%A0_P%E1%BA%A1_%2836861951364%29.jpg",
+        description: "Được ví như 'Tuyệt tình cốc' của miền Tây, Hồ Tà Pạ hình thành từ dấu vết khai thác đá trước đây với làn nước xanh ngọc bích trong vắt soi bóng những vách đá dựng đứng. Ngay gần đó là Chùa Tà Pạ (Chưn-Num) mang kiến trúc Khmer rực rỡ tọa lạc trên triền đồi cao.",
+        highlights: [
+          "Chiêm ngưỡng màu nước xanh ngọc bích độc đáo thay đổi theo ánh nắng",
+          "Viếng Chùa Tà Pạ kiến trúc Khmer truyền thống trên triền đồi",
+          "Ngắm cánh đồng lúa Tà Pạ rực sắc vàng hoặc xanh mướt từ trên cao"
+        ],
+        initialReviews: [
+          { author: "Huỳnh Gia Bảo", rating: 5, comment: "Màu nước hồ xanh ngọc nhìn ngoài đời còn đẹp hơn trong ảnh. View từ Chùa Tà Pạ nhìn xuống cánh đồng Tri Tôn rất mê.", date: "25/10/2026" },
+          { author: "Lý Thanh Trúc", rating: 4, comment: "Đường lên đồi hơi dốc nhưng cảnh rất xứng đáng, nhớ mang nón và nước uống.", date: "11/11/2026" }
+        ]
+      },
+      {
+        id: "doi-tuc-dup",
+        name: "Đồi Tức Dụp",
+        region: "Tri Tôn",
+        address: "Ấp Ninh Hòa, xã An Tức, huyện Tri Tôn, tỉnh An Giang",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/%C4%90%E1%BB%93i_t%E1%BB%A9c_d%E1%BB%A5p.jpg/960px-%C4%90%E1%BB%93i_t%E1%BB%A9c_d%E1%BB%A5p.jpg",
+        description: "Nằm dưới sườn phía tây núi Cô Tô, Đồi Tức Dụp là khu di tích lịch sử cách mạng nổi tiếng từng trải qua 128 ngày đêm chiến đấu kiên cường và được mệnh danh là 'Ngọn đồi 2 triệu đô la'. Hệ thống hang động đá granite tự nhiên chằng chịt nơi đây ngày nay được bảo tồn thành điểm tham quan lịch sử – sinh thái hấp dẫn.",
+        highlights: [
+          "Khám phá hang C6, hang Quân Y, hang Hội Trường Tỉnh ủy trong lòng núi đá",
+          "Tìm hiểu lịch sử hào hùng của quân và dân An Giang qua sa bàn và hiện vật",
+          "Trải nghiệm không gian rừng núi mát mẻ, nhiều góc chụp ảnh đá tự nhiên"
+        ],
+        initialReviews: [
+          { author: "Trần Quốc Khánh", rating: 5, comment: "Địa điểm lịch sử rất ý nghĩa, hệ thống hang đá tự nhiên bên trong mát lạnh và kỳ vĩ.", date: "12/10/2026" },
+          { author: "Nguyễn Thị Lan", rating: 4, comment: "Rất phù hợp cho học sinh sinh viên đi tham quan về nguồn kết hợp du lịch vùng Tri Tôn.", date: "03/11/2026" }
+        ]
+      },
+      {
+        id: "canh-dong-thot-not-o-thum",
+        name: "Cánh đồng Thốt Nốt & Hồ Ô Thum",
+        region: "Tri Tôn",
+        address: "Xã Ô Lâm, huyện Tri Tôn, tỉnh An Giang",
+        image: "https://i2-vnexpress.vnecdn.net/2013/02/22/thot-not-1-832793-1371925305.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=cDn-YuSbNzleo6QR5kON-w",
+        description: "Biểu tượng thanh bình của 'xứ sở thốt nốt' Tri Tôn với những hàng thốt nốt cao vút vươn mình giữa đồng lúa mênh mông dưới chân dãy Cô Tô. Liền kề là Hồ Ô Thum thơ mộng nép mình bên triền núi – nơi khởi nguồn món gà đốt lá chúc trứ danh làm say lòng thực khách gần xa.",
+        highlights: [
+          "Săn ảnh bình minh hoặc hoàng hôn bên hàng cây thốt nốt giữa đồng lúa",
+          "Dạo quanh Hồ Ô Thum tận hưởng khung cảnh sơn thủy bình yên",
+          "Thưởng thức nước thốt nốt tươi giải nhiệt và gà đốt lá chúc nóng hổi"
+        ],
+        initialReviews: [
+          { author: "Bùi Anh Tuấn", rating: 5, comment: "Hoàng hôn ở cánh đồng thốt nốt đẹp như tranh vẽ. Sau đó ghé hồ Ô Thum ăn gà đốt lá chúc là chuẩn bài.", date: "28/10/2026" },
+          { author: "Ngô Bảo Ngọc", rating: 5, comment: "Cảnh quê yên bình, không khí trong lành, người dân Tri Tôn rất hiếu khách.", date: "15/11/2026" }
+        ]
+      },
+      {
+        id: "bung-binh-thien",
+        name: "Búng Bình Thiên - Hồ Nước Trời",
+        region: "Châu Đốc - An Phú",
+        address: "Xã Khánh An, xã Khánh Bình và xã Nhơn Hội, huyện An Phú, tỉnh An Giang",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/B%C3%BAng_B%C3%ACnh_Thi%C3%AAn.JPG/960px-B%C3%BAng_B%C3%ACnh_Thi%C3%AAn.JPG",
+        description: "Là một trong những hồ nước ngọt tự nhiên lớn nhất đồng bằng sông Cửu Long, nằm giữa hai nhánh sông Bình Di và sông Hậu. Nước hồ quanh năm trong xanh kỳ lạ dù vào mùa nước nổi phù sa đổ về, xung quanh có thảm hoa điên điển rực vàng và làng Chăm bình dị ven hồ.",
+        highlights: [
+          "Đi xuồng dạo mặt hồ phẳng lặng ngắm bông điên điển và bông súng mùa nước nổi",
+          "Tìm hiểu đời sống văn hóa cộng đồng người Chăm sinh sống quanh búng",
+          "Thưởng thức các món cá đồng tươi ngon đánh bắt tự nhiên tại địa phương"
+        ],
+        initialReviews: [
+          { author: "Phan Tấn Đạt", rating: 5, comment: "Mặt hồ rộng lớn và rất yên tĩnh, nước trong veo đúng như tên gọi Hồ Nước Trời.", date: "19/10/2026" },
+          { author: "Lâm Thảo Vy", rating: 4, comment: "Mùa nước nổi tháng 9-10 đi thuyền ngắm bông điên điển vàng rực hai bên bờ cực đẹp.", date: "08/11/2026" }
+        ]
+      },
+      {
+        id: "lang-noi-chau-doc-chau-giang",
+        name: "Làng nổi Châu Đốc & Làng Chăm Châu Giang",
+        region: "Châu Đốc - An Phú",
+        address: "Ngã ba sông Châu Đốc, phường Châu Phú A (Châu Đốc) & xã Châu Phong (thị xã Tân Châu), tỉnh An Giang",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/L%C3%A0ng_b%C3%A8_Ch%C3%A2u_%C4%90%E1%BB%91c.JPG/960px-L%C3%A0ng_b%C3%A8_Ch%C3%A2u_%C4%90%E1%BB%91c.JPG",
+        description: "Trải nghiệm nét văn hóa sông nước đặc trưng tại cụm nhà bè nuôi cá ba sa, cá tra san sát trên ngã ba sông Châu Đốc. Chỉ cần qua phà Châu Giang sang bên kia sông là Làng Chăm trù phú với những ngôi nhà sàn gỗ truyền thống, nghề dệt thổ cẩm thủ công và Thánh đường Hồi giáo Mubarak cổ kính.",
+        highlights: [
+          "Ngồi thuyền tham quan mô hình nuôi cá bè độc đáo trên sông Hậu",
+          "Chiêm ngưỡng kiến trúc Thánh đường Mubarak và nhà sàn truyền thống người Chăm",
+          "Mua khăn rằn, thổ cẩm dệt tay và thưởng thức đặc sản tung lò mò chính gốc"
+        ],
+        initialReviews: [
+          { author: "Đoàn Thanh Hải", rating: 5, comment: "Kết hợp đi thuyền thăm làng bè rồi qua làng Chăm xem dệt vải rất thú vị, đậm bản sắc văn hóa địa phương.", date: "22/10/2026" },
+          { author: "Tô Minh Châu", rating: 5, comment: "Thánh đường Mubarak có kiến trúc rất đẹp, người dân làng Chăm hiền hòa và mến khách.", date: "12/11/2026" }
+        ]
+      },
+      {
+        id: "thien-vien-dong-lai",
+        name: "Thiền viện Đông Lai - Chùa Bánh Xèo",
+        region: "Vùng Thất Sơn - Tịnh Biên",
+        address: "Khóm Phú Hiệp, phường Tịnh Biên, thị xã Tịnh Biên, tỉnh An Giang",
+        image: "https://images.baoangiang.com.vn/image/news/2025/20250611/thumbnail/750x450/ngoi-chua-dai-banh-x_6764_1749637431.jpg",
+        description: "Tọa lạc dưới chân núi Cậu bên tuyến Quốc lộ 91, Thiền viện Đông Lai (còn gọi là Chùa Phật Nằm hay Chùa Bánh Xèo) nổi tiếng khắp miền Tây với bếp ăn thiện nguyện hàng chục chảo lớn đỏ lửa mỗi ngày, đổ bánh xèo chay giòn rụm kèm rau rừng Bảy Núi đãi khách hành hương hoàn toàn miễn phí.",
+        highlights: [
+          "Thưởng thức bánh xèo chay nóng hổi ăn cùng rau rừng đặc sản Bảy Núi",
+          "Chiêm bái tượng Phật Thích Ca nhập Niết bàn dài khoảng 6m trong khuôn viên",
+          "Cảm nhận tinh thần hiếu khách, nghĩa tình hào sảng của người dân An Giang"
+        ],
+        initialReviews: [
+          { author: "Nguyễn Thị Hạnh", rating: 5, comment: "Bánh xèo chay đổ nóng giòn, rau rừng ăn kèm rất thơm ngon. Các cô chú phục vụ ở bếp cực kỳ nhiệt tình.", date: "16/10/2026" },
+          { author: "Trương Văn Phúc", rating: 5, comment: "Không gian chùa thanh tịnh dưới chân núi, một điểm dừng chân rất ấm áp tình người.", date: "10/11/2026" }
+        ]
+      },
+      {
+        id: "cu-lao-ong-ho",
+        name: "Khu lưu niệm Chủ tịch Tôn Đức Thắng - Cù lao Ông Hổ",
+        region: "Long Xuyên",
+        address: "Ấp Mỹ An 2, xã Mỹ Hòa Hưng (Cù lao Ông Hổ), thành phố Long Xuyên, tỉnh An Giang",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Nh%C3%A0_s%C3%A0n_k%E1%BB%B7_ni%E1%BB%87m_th%E1%BB%9Di_ni%C3%AAn_thi%E1%BA%BFu_c%E1%BB%A7a_T%C3%B4n_%C4%90%E1%BB%A9c_Th%E1%BA%AFng.jpg/960px-Nh%C3%A0_s%C3%A0n_k%E1%BB%B7_ni%E1%BB%87m_th%E1%BB%9Di_ni%C3%AAn_thi%E1%BA%BFu_c%E1%BB%A7a_T%C3%B4n_%C4%90%E1%BB%A9c_Th%E1%BA%AFng.jpg",
+        description: "Di tích quốc gia đặc biệt nằm trên cù lao xanh mát giữa sông Hậu – quê hương của Chủ tịch Tôn Đức Thắng. Khuôn viên rộng lớn lưu giữ nguyên vẹn ngôi nhà sàn gỗ thời niên thiếu của Bác Tôn cùng nhà trưng bày nhiều tư liệu, hiện vật quý giá và vườn cây ăn trái trù phú.",
+        highlights: [
+          "Tham quan ngôi nhà sàn cổ thời niên thiếu của Chủ tịch Tôn Đức Thắng",
+          "Tìm hiểu cuộc đời, sự nghiệp cách mạng qua các hiện vật tại nhà trưng bày",
+          "Đạp xe dạo quanh đường làng rợp bóng cây xanh trên Cù lao Ông Hổ"
+        ],
+        initialReviews: [
+          { author: "Lê Hữu Nghĩa", rating: 5, comment: "Khuôn viên rất rộng, nhiều cây cổ thụ mát rượi. Nhà sàn cổ được bảo tồn nguyên vẹn và trang nghiêm.", date: "21/10/2026" },
+          { author: "Mai Phương Thúy", rating: 5, comment: "Qua phà An Hòa là tới cù lao rất gần trung tâm Long Xuyên, không khí yên bình dễ chịu.", date: "14/11/2026" }
+        ]
+      },
+      {
+        id: "cho-noi-long-xuyen",
+        name: "Chợ nổi Long Xuyên",
+        region: "Long Xuyên",
+        address: "Sông Hậu, phường Mỹ Long và phường Mỹ Phước, thành phố Long Xuyên, tỉnh An Giang",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Ch%E1%BB%A3_n%E1%BB%95i_Long_Xuy%C3%AAn.jpg/960px-Ch%E1%BB%A3_n%E1%BB%95i_Long_Xuy%C3%AAn.jpg",
+        description: "Cách trung tâm thành phố Long Xuyên khoảng 2km, Chợ nổi Long Xuyên giữ được nét mộc mạc, chân chất ít thương mại hóa nhất miền Tây. Từ 5 giờ sáng, hàng trăm ghe xuồng tụ họp mua bán nông sản, rau củ, trái cây theo hình thức 'treo bẹo' đặc trưng cùng những ghe đồ ăn sáng bốc khói nghi ngút.",
+        highlights: [
+          "Ngắm bình minh trên sông Hậu và nhịp sống giao thương buổi sớm tinh mơ",
+          "Ăn sáng bún cá, hủ tiếu, bánh bò và uống cà phê ngay trên ghe bồng bềnh",
+          "Trải nghiệm nét văn hóa 'cây bẹo' mộc mạc của thương hồ miền Tây"
+        ],
+        initialReviews: [
+          { author: "Nguyễn Nhật Minh", rating: 5, comment: "Chợ nổi giữ nguyên nét tự nhiên của người dân địa phương, đồ ăn sáng trên ghe rất ngon và giá bình dân.", date: "24/10/2026" },
+          { author: "Trần Bích Ngọc", rating: 4, comment: "Nên ra bến đò Ô Môi từ 5h30 sáng để cảm nhận lúc chợ đông vui nhất.", date: "06/11/2026" }
+        ]
+      },
+      {
+        id: "hon-phu-tu-chua-hang",
+        name: "Khu du lịch Hòn Phụ Tử & Chùa Hang",
+        region: "Tuyến Hòn Phụ Tử",
+        address: "Xã Bình An, huyện Kiên Lương, tỉnh Kiên Giang (tuyến du lịch liên kết An Giang – Kiên Lương)",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/H%C3%B2n_Ph%E1%BB%A5_T%E1%BB%AD.jpg/960px-H%C3%B2n_Ph%E1%BB%A5_T%E1%BB%AD.jpg",
+        description: "Điểm cuối tuyệt đẹp trong tuyến du lịch liên kết vùng Tứ giác Long Xuyên (An Giang – Hà Tiên/Kiên Lương). Khu thắng cảnh nổi bật với Chùa Hang (Hải Sơn Tự) nằm sâu trong lòng hang đá vôi thông ra biển và hình ảnh Hòn Phụ Tử vươn lên giữa làn nước xanh biếc, gắn liền truyền thuyết cảm động về tình phụ tử thiêng liêng.",
+        highlights: [
+          "Viếng Chùa Hang (Hải Sơn Tự) độc đáo bên trong hang núi đá vôi tự nhiên",
+          "Ngắm biển Kiên Lương xanh mát và danh thắng Hòn Phụ Tử từ bãi biển",
+          "Kết nối hành trình 'Lên núi xuống biển' từ Thất Sơn – Tri Tôn về miền biển"
+        ],
+        initialReviews: [
+          { author: "Phạm Minh Đức", rating: 5, comment: "Đi từ Tri Tôn xuống Kiên Lương đường rất thuận tiện, vừa được ngắm núi Bảy Núi vừa ra biển Hòn Phụ Tử trong cùng chuyến đi.", date: "27/10/2026" },
+          { author: "Võ Thị Kim Anh", rating: 5, comment: "Chùa Hang bên trong rất mát và linh thiêng, bước ra cửa hang sau là thấy ngay biển xanh lộng gió.", date: "16/11/2026" }
+        ]
+      }
+    ];
+
+    const specialties = [
+      {
+        name: "Bún cá Long Xuyên",
+        tag: "Long Xuyên",
+        image: "https://kenh14cdn.com/thumb_w/1200/2019/6/9/dsc9159-copy-15600139728971386761868-crop-1560014209410872372846.jpg",
+        description: "Nước lèo vàng óng thơm lừng mùi nghệ tươi và ngải bún, thịt cá lóc đồng xào săn chắc ngọt thịt, ăn kèm bông điên điển, rau nhút, bắp chuối bào giòn mát.",
+        spot: "Gợi ý: Chợ nổi Long Xuyên & các quán sáng dọc đường Lê Minh Ngươn"
+      },
+      {
+        name: "Lẩu mắm Châu Đốc",
+        tag: "Châu Đốc",
+        image: "https://cdn3.ivivu.com/2024/11/den-chau-doc-an-gi-1-ngay-ivivu-10.jpg",
+        description: "Tinh hoa từ 'vương quốc mắm' Châu Đốc với nước dùng nấu từ mắm cá linh, mắm cá sặc đậm đà, nhúng cùng cá đồng, tôm, ba rọi và hơn 20 loại rau đồng miền Tây.",
+        spot: "Gợi ý: Khu vực phường Châu Phú B & chân Núi Sam, TP. Châu Đốc"
+      },
+      {
+        name: "Gà đốt lá chúc Ô Thum",
+        tag: "Tri Tôn",
+        image: "https://cdn2.tuoitre.vn/plo/image/Uploaded/hongtham/2024_02_19/ga-dot-o-thum-2756.jpg",
+        description: "Gà ta thả vườn được tẩm ướp gia vị và đốt chín trong nồi cùng sả, tỏi, ớt và lá chúc vùng Bảy Núi. Da gà vàng giòn rụm, thịt ngọt mềm dậy hương thơm nồng đặc trưng.",
+        spot: "Gợi ý: Các quán ẩm thực ven Hồ Ô Thum, xã Ô Lâm, Tri Tôn"
+      },
+      {
+        name: "Thốt nốt & Bánh bò thốt nốt",
+        tag: "Bảy Núi",
+        image: "https://i1-dulich.vnecdn.net/2013/11/06/bnhbthtnt-1383735070_1383735092.jpg?w=1200&h=675&q=100&dpr=1&fit=crop&s=vWpSEHomX7S1NiED9fHm6g",
+        description: "Làm từ cơm trái thốt nốt chín mài nhuyễn, đường thốt nốt nguyên chất, bột gạo nàng Nhen và nước cốt dừa. Bánh có màu vàng ươm bắt mắt, xốp mềm và thơm béo dịu ngọt.",
+        spot: "Gợi ý: Chợ Châu Đốc, Tri Tôn & dọc đường vào vùng Thất Sơn"
+      },
+      {
+        name: "Bò leo núi Tân Châu",
+        tag: "Tân Châu",
+        image: "https://cdn3.ivivu.com/2024/02/bo-leo-nui-ivivu3.jpg",
+        description: "Thịt bò tươi thái mỏng ướp trứng gà và gia vị, nướng trực tiếp trên chiếc vỉ gang có chóp nhô cao như ngọn núi, phần viền xung quanh nấu lẩu nhúng rau rất hấp dẫn.",
+        spot: "Gợi ý: Thị xã Tân Châu & khu vực Núi Sam, Châu Đốc"
+      },
+      {
+        name: "Tung lò mò (Lạp xưởng bò)",
+        tag: "Làng Chăm",
+        image: "https://images.baoangiang.com.vn/image/news/2023/20231125/thumbnail/750x450/dac-san-tung-lo-mo-c_982_1700882079.jpg",
+        description: "Đặc sản truyền thống lâu đời của đồng bào Chăm An Giang, làm từ thịt và mỡ bò băm trộn gia vị cùng cơm nguội lên men tự nhiên, nướng than hồng thơm lừng, chua nhẹ.",
+        spot: "Gợi ý: Làng Chăm Châu Giang, xã Châu Phong (Tân Châu)"
+      }
+    ];
+
+    /* ================= STATE & STORAGE ================= */
+    let activeRegion = "Tất cả";
+    let searchQuery = "";
+    let currentModalId = null;
+    let selectedStars = 5;
+
+    function loadStoredReviews() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStoredReviews(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        // Ignore storage quota errors cleanly
+      }
+    }
+
+    function getAllReviewsFor(dest) {
+      const stored = loadStoredReviews();
+      const userReviews = Array.isArray(stored[dest.id]) ? stored[dest.id] : [];
+      return [...userReviews, ...dest.initialReviews];
+    }
+
+    function getRatingStats(dest) {
+      const all = getAllReviewsFor(dest);
+      if (all.length === 0) return { avg: 5.0, count: 0 };
+      const sum = all.reduce((acc, item) => acc + Number(item.rating || 0), 0);
+      return {
+        avg: (sum / all.length).toFixed(1),
+        count: all.length
+      };
+    }
+
+    function buildMapsUrl(dest) {
+      const query = `${dest.name}, ${dest.address}`;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function normalizeVietnamese(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /* ================= RENDER DESTINATIONS ================= */
+    const destinationsGrid = document.getElementById("destinations-grid");
+    const visibleCountEl = document.getElementById("visible-count");
+
+    function renderDestinations() {
+      const normQuery = normalizeVietnamese(searchQuery);
+      const filtered = destinations.filter((d) => {
+        const matchRegion = activeRegion === "Tất cả" || d.region === activeRegion;
+        if (!matchRegion) return false;
+        if (!normQuery) return true;
+        const haystack = normalizeVietnamese(`${d.name} ${d.address} ${d.region} ${d.description}`);
+        return haystack.includes(normQuery);
+      });
+
+      visibleCountEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        destinationsGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>Không tìm thấy địa điểm phù hợp</h3>
+            <p>Thử xóa bộ lọc hoặc nhập từ khóa khác như "Núi Cấm", "Trà Sư", "Tri Tôn", "Hòn Phụ Tử".</p>
+            <button type="button" class="btn-primary btn-sm" id="reset-filters-btn">Hiển thị tất cả 12 địa điểm</button>
+          </div>
+        `;
+        document.getElementById("reset-filters-btn").addEventListener("click", () => {
+          activeRegion = "Tất cả";
+          searchQuery = "";
+          document.getElementById("search-input").value = "";
+          document.getElementById("clear-search").classList.remove("visible");
+          document.querySelectorAll(".filter-pill").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.region === "Tất cả");
+          });
+          renderDestinations();
+        });
+        return;
+      }
+
+      destinationsGrid.innerHTML = filtered.map((dest) => {
+        const stats = getRatingStats(dest);
+        const mapsUrl = buildMapsUrl(dest);
+        return `
+          <article class="dest-card reveal is-visible" data-id="${dest.id}">
+            <div class="card-thumb">
+              <img src="${dest.image}" alt="${escapeHtml(dest.name)}" loading="lazy" referrerpolicy="no-referrer" />
+              <span class="card-region-badge">${escapeHtml(dest.region)}</span>
+              <span class="card-rating-badge" title="Điểm đánh giá trung bình">
+                <span class="star-icon">&#9733;</span>
+                <span>${stats.avg}</span>
+                <span style="color: var(--text-muted); font-weight: 500;">(${stats.count})</span>
+              </span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(dest.name)}</h3>
+              <div class="card-address">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>${escapeHtml(dest.address)}</span>
+              </div>
+              <p class="card-excerpt">${escapeHtml(dest.description)}</p>
+              <div class="card-actions">
+                <button type="button" class="btn-outline open-detail-btn" data-id="${dest.id}">
+                  Chi tiết &amp; Đánh giá
+                </button>
+                <a class="btn-primary btn-sm" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">
+                  Mở Google Maps
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      destinationsGrid.querySelectorAll(".open-detail-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.dataset.id));
+      });
+    }
+
+    /* ================= RENDER SPECIALTIES ================= */
+    function renderSpecialties() {
+      const foodGrid = document.getElementById("food-grid");
+      foodGrid.innerHTML = specialties.map((item) => `
+        <article class="food-card reveal">
+          <div class="food-thumb">
+            <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy" referrerpolicy="no-referrer" />
+            <span class="food-tag">${escapeHtml(item.tag)}</span>
+          </div>
+          <div class="food-body">
+            <h3 class="food-title">${escapeHtml(item.name)}</h3>
+            <p class="food-desc">${escapeHtml(item.description)}</p>
+            <div class="food-spot">${escapeHtml(item.spot)}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /* ================= MODAL & REVIEWS ================= */
+    const modalOverlay = document.getElementById("detail-modal");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+    const starPickerBtns = document.querySelectorAll("#star-picker .star-btn");
+    const reviewForm = document.getElementById("review-form");
+    const reviewFeedback = document.getElementById("review-feedback");
+
+    function updateStarPickerUI(hoverVal = 0) {
+      const targetVal = hoverVal || selectedStars;
+      starPickerBtns.forEach((btn) => {
+        const val = Number(btn.dataset.value);
+        btn.classList.toggle("active", val <= selectedStars);
+        btn.classList.toggle("hovered", hoverVal > 0 && val <= targetVal);
+      });
+    }
+
+    starPickerBtns.forEach((btn) => {
+      btn.addEventListener("mouseenter", () => updateStarPickerUI(Number(btn.dataset.value)));
+      btn.addEventListener("mouseleave", () => updateStarPickerUI(0));
+      btn.addEventListener("click", () => {
+        selectedStars = Number(btn.dataset.value);
+        updateStarPickerUI(0);
+      });
+    });
+
+    function renderModalReviews(dest) {
+      const stats = getRatingStats(dest);
+      const allReviews = getAllReviewsFor(dest);
+
+      document.getElementById("modal-rating-pill").innerHTML = `
+        <span style="color: var(--star);">&#9733;</span>
+        <span>${stats.avg} / 5.0</span>
+        <span style="color: var(--text-muted); font-weight: 500;">(${stats.count} đánh giá)</span>
+      `;
+      document.getElementById("modal-review-summary").innerHTML = `
+        <span style="color: var(--star); font-size: 1.05rem;">&#9733;</span>
+        <span>Trung bình: <strong>${stats.avg}</strong>/5 (${stats.count} nhận xét)</span>
+      `;
+
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = allReviews.map((rev) => {
+        const stars = "&#9733;".repeat(rev.rating) + "&#9734;".repeat(5 - rev.rating);
+        return `
+          <div class="review-item">
+            <div class="review-item-head">
+              <span class="review-author">${escapeHtml(rev.author)}</span>
+              <span class="review-stars" aria-label="${rev.rating} trên 5 sao">${stars}</span>
+            </div>
+            <p class="review-text">${escapeHtml(rev.comment)}</p>
+            <div class="review-date">${escapeHtml(rev.date)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      const dest = destinations.find((d) => d.id === id);
+      if (!dest) return;
+      currentModalId = id;
+      selectedStars = 5;
+      updateStarPickerUI(0);
+      reviewFeedback.style.display = "none";
+
+      const modalImg = document.getElementById("modal-img");
+      modalImg.src = dest.image;
+      modalImg.alt = dest.name;
+      document.getElementById("modal-region").textContent = dest.region;
+      document.getElementById("modal-title").textContent = dest.name;
+      document.getElementById("modal-address").textContent = dest.address;
+      document.getElementById("modal-maps-link").href = buildMapsUrl(dest);
+      document.getElementById("modal-desc").textContent = dest.description;
+
+      const highlightsList = document.getElementById("modal-highlights-list");
+      highlightsList.innerHTML = dest.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("");
+
+      renderModalReviews(dest);
+
+      modalOverlay.classList.add("open");
+      document.body.classList.add("modal-open");
+      modalOverlay.querySelector(".modal-dialog").scrollTop = 0;
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      currentModalId = null;
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalOverlay.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    reviewForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!currentModalId) return;
+      const dest = destinations.find((d) => d.id === currentModalId);
+      if (!dest) return;
+
+      const nameInput = document.getElementById("reviewer-name");
+      const commentInput = document.getElementById("reviewer-comment");
+      const author = nameInput.value.trim();
+      const comment = commentInput.value.trim();
+
+      if (!author || !comment) {
+        reviewFeedback.textContent = "Vui lòng nhập đầy đủ tên và nội dung nhận xét.";
+        reviewFeedback.classList.add("error");
+        reviewFeedback.style.display = "inline";
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("vi-VN");
+      const stored = loadStoredReviews();
+      if (!Array.isArray(stored[dest.id])) stored[dest.id] = [];
+      stored[dest.id].unshift({
+        author,
+        rating: selectedStars,
+        comment,
+        date: dateStr
+      });
+      saveStoredReviews(stored);
+
+      nameInput.value = "";
+      commentInput.value = "";
+      selectedStars = 5;
+      updateStarPickerUI(0);
+
+      renderModalReviews(dest);
+      renderDestinations();
+
+      reviewFeedback.textContent = "Cảm ơn bạn! Đánh giá đã được lưu và cập nhật.";
+      reviewFeedback.classList.remove("error");
+      reviewFeedback.style.display = "inline";
+    });
+
+    /* ================= FILTER, SEARCH & TABS ================= */
+    const searchInput = document.getElementById("search-input");
+    const clearSearchBtn = document.getElementById("clear-search");
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("visible", searchQuery.length > 0);
+      renderDestinations();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      searchInput.focus();
+      renderDestinations();
+    });
+
+    document.querySelectorAll("#region-filters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeRegion = pill.dataset.region;
+        document.querySelectorAll("#region-filters .filter-pill").forEach((b) => {
+          b.classList.toggle("active", b === pill);
+        });
+        renderDestinations();
+      });
+    });
+
+    document.querySelectorAll(".itinerary-tabs .tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.dataset.tab;
+        document.querySelectorAll(".itinerary-tabs .tab-btn").forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle("active", isActive);
+          t.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+        document.querySelectorAll(".itinerary-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === targetId);
+        });
+      });
+    });
+
+    /* ================= SPLASH SCREEN ================= */
+    const splashScreen = document.getElementById("splash-screen");
+    const enterSiteBtn = document.getElementById("enter-site-btn");
+
+    enterSiteBtn.addEventListener("click", () => {
+      splashScreen.classList.add("is-hiding");
+      document.body.classList.remove("splash-active");
+      setTimeout(() => {
+        splashScreen.style.display = "none";
+      }, 650);
+    });
+
+    /* ================= SCROLL REVEAL ================= */
+    function initScrollReveal() {
+      const elements = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    /* ================= INIT ================= */
+    renderDestinations();
+    renderSpecialties();
+    initScrollReveal();
+  </script>
+</body>
+</html>
